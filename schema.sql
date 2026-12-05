@@ -1,0 +1,57 @@
+-- MySQL schema for the Credit Risk project
+
+CREATE DATABASE IF NOT EXISTS credit_risk_db;
+USE credit_risk_db;
+
+DROP TABLE IF EXISTS loan_data;
+
+CREATE TABLE loan_data (
+    APPLICATION_ID               INT AUTO_INCREMENT PRIMARY KEY,
+    SK_ID_CURR                   INT NOT NULL,
+    NAME_CONTRACT_TYPE           VARCHAR(30),
+    AMT_ANNUITY                  DECIMAL(15,2),
+    AMT_APPLICATION              DECIMAL(15,2),
+    AMT_CREDIT                   DECIMAL(15,2),
+    AMT_DOWN_PAYMENT             DECIMAL(15,2),
+    AMT_GOODS_PRICE              DECIMAL(15,2),
+    WEEKDAY_APPR_PROCESS_START   VARCHAR(15),
+    HOUR_APPR_PROCESS_START      TINYINT,
+    FLAG_LAST_APPL_PER_CONTRACT  CHAR(1),
+    NFLAG_LAST_APPL_IN_DAY       TINYINT,
+    RATE_DOWN_PAYMENT            DOUBLE,
+    NAME_CASH_LOAN_PURPOSE       VARCHAR(60),
+    NAME_CONTRACT_STATUS         VARCHAR(30),
+    DAYS_DECISION                INT,
+    NAME_PAYMENT_TYPE            VARCHAR(60),
+    CODE_REJECT_REASON           VARCHAR(30),
+    NAME_TYPE_SUITE              VARCHAR(30),
+    NAME_CLIENT_TYPE             VARCHAR(20),
+    NAME_GOODS_CATEGORY          VARCHAR(50),
+    NAME_PORTFOLIO               VARCHAR(20),
+    NAME_PRODUCT_TYPE            VARCHAR(20),
+    CHANNEL_TYPE                 VARCHAR(50),
+    SELLERPLACE_AREA             INT,
+    NAME_SELLER_INDUSTRY         VARCHAR(50),
+    CNT_PAYMENT                  INT,
+    NAME_YIELD_GROUP             VARCHAR(20),
+    PRODUCT_COMBINATION          VARCHAR(60),
+    DAYS_FIRST_DRAWING           INT NULL,
+    DAYS_FIRST_DUE               INT NULL,
+    DAYS_LAST_DUE_1ST_VERSION    INT NULL,
+    DAYS_LAST_DUE                INT NULL,
+    DAYS_TERMINATION             INT NULL,
+    NFLAG_INSURED_ON_APPROVAL    TINYINT NULL,
+    IS_DRAWN                     TINYINT,
+    AMT_APPLICATION_CAPPED       DECIMAL(15,2),
+    AMT_CREDIT_CAPPED            DECIMAL(15,2),
+    AMT_ANNUITY_CAPPED           DECIMAL(15,2),
+    DECISION_YEARS_AGO           DECIMAL(4,1),
+    IS_APPROVED                  TINYINT,
+    IS_REFUSED                   TINYINT,
+    CREDIT_TO_APPLICATION_RATIO  DECIMAL(10,3) NULL,
+    CREDIT_AMOUNT_BAND           VARCHAR(30),
+    INDEX idx_sk_id_curr (SK_ID_CURR),
+    INDEX idx_contract_status (NAME_CONTRACT_STATUS),
+    INDEX idx_contract_type (NAME_CONTRACT_TYPE),
+    INDEX idx_client_type (NAME_CLIENT_TYPE)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
